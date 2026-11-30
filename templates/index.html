@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planty | Plant Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌿 Planty</div>
+        <p>Your little green world</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <div>
+                <h1>Welcome to your garden!</h1>
+                <p>Take care of your plants, one day at a time.</p>
+            </div>
+            <span class="plant-icon">🪴</span>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>🌱</span>
+                <h2>{{ total }}</h2>
+                <p>Total Plants</p>
+            </div>
+
+            <div class="stat-card">
+                <span>💧</span>
+                <h2>{{ needs_water }}</h2>
+                <p>Need Water</p>
+            </div>
+        </section>
+
+        <section class="add-section">
+            <h2>+ Add a New Plant</h2>
+
+            <form action="/add" method="POST">
+                <input type="text" name="name" placeholder="Plant name" required>
+
+                <input type="text" name="type" placeholder="Plant type" required>
+
+                <label>Next watering date:</label>
+                <input type="date" name="watering_date" required>
+
+                <button type="submit">Add Plant</button>
+            </form>
+        </section>
+
+        <section class="plants-section">
+            <h2>My Plant Collection 🌿</h2>
+
+            <div class="plants-grid">
+                {% for plant in plants %}
+                <div class="plant-card">
+                    <div class="plant-image">🪴</div>
+
+                    <h3>{{ plant[1] }}</h3>
+                    <p>{{ plant[2] }}</p>
+
+                    <p class="date">
+                        💧 Watering: {{ plant[3] }}
+                    </p>
+
+                    <a class="water-btn" href="/water/{{ plant[0] }}">
+                        Mark as Watered
+                    </a>
+
+                    <a class="delete-btn" href="/delete/{{ plant[0] }}">
+                        Delete Plant
+                    </a>
+                </div>
+                {% else %}
+                <p class="empty">No plants yet. Add your first plant! 🌱</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Made with 💚 for plant lovers | Planty
+    </footer>
+
+</body>
+</html>
